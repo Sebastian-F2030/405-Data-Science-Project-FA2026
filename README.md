@@ -27,6 +27,7 @@ pip install -r requirements.txt
 python src/data_prep.py
 python src/run_analysis.py       # tables to data/processed/results/, figures to figures/
 streamlit run src/app.py
+python report/build_report.py    # regenerates report/final_report.pdf
 ```
 The AI assistant page calls an LLM through LangChain (Google Gemini or OpenAI). Set `GOOGLE_API_KEY` or `OPENAI_API_KEY` as an environment variable,
 or enter the key in the app sidebar. Keys are not committed. Interactions are logged to `docs/ai_interaction_log.csv`.
