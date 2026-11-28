@@ -9,7 +9,7 @@ import streamlit as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import data_prep, eda, models, plots, stats_tests  # noqa: E402
+import data_prep, eda, llm, models, plots, stats_tests  # noqa: E402
 
 PROC = os.path.join(HERE, "..", "data", "processed")
 ITEMS = ["Whole-milk cheese", "Processed cheese"]
@@ -45,7 +45,7 @@ def figure(fig, caption, interpretation):
 panel, lines = load()
 perf, preds, importance = run_models(panel)
 page = st.sidebar.radio("Section", ["Overview", "Data and cleaning", "Exploratory analysis",
-                                    "Statistical analysis", "Machine learning", "Conclusions"])
+                                    "Statistical analysis", "Machine learning", "AI assistant", "Conclusions"])
 st.sidebar.markdown("---")
 st.sidebar.caption("Data: USITC annual tariff data (HTS 0406) and FAOSTAT TCL, U.S. cheese, 2014-2024.")
 
@@ -249,6 +249,52 @@ elif page == "Machine learning":
     st.caption("Figure 6. Random forest feature importance.")
     st.markdown(f"**Interpretation.** The item indicator carries {importance['is_proc'] * 100:.0f}% of importance; AVE_t and AVE_t-1 carry "
                 f"{importance['ave'] * 100:.0f}% and {importance['ave_l1'] * 100:.0f}%. AVE adds little beyond item size.")
+
+# ---------------------------------------------------------------- AI assistant
+elif page == "AI assistant":
+    st.title("AI assistant")
+    st.markdown("Questions go to an LLM through LangChain. The model receives a text summary of this project's results. "
+                "Each interaction is saved to `docs/ai_interaction_log.csv`. After reading a response, record your evaluation and whether you accepted, "
+                "modified or rejected it.")
+    provider = st.sidebar.selectbox("LLM provider", list(llm.PROVIDERS))
+    model_name = st.sidebar.text_input("Model name", llm.PROVIDERS[provider]["default_model"])
+    key_in = st.sidebar.text_input("API key (optional if set as environment variable)", type="password")
+    api_key = llm.get_key(provider, key_in)
+    if not api_key:
+        st.warning(f"No API key found. Set the {llm.PROVIDERS[provider]['env']} environment variable or enter a key in the sidebar.")
+
+    results = {"performance": perf, "corr": stats_tests.correlation_table(panel),
+               "paired": stats_tests.paired_event_tests(stats_tests.event_table(panel)), "ols": stats_tests.ols_models(panel)}
+    context = llm.build_context(panel, results)
+    with st.expander("Project summary sent to the model"):
+        st.text(context)
+
+    stage = st.selectbox("Stage", list(llm.PROMPT_TEMPLATES))
+    question = st.text_area("Prompt", llm.PROMPT_TEMPLATES[stage], height=120)
+    if st.button("Send", disabled=not (api_key and question.strip())):
+        try:
+            with st.spinner("Waiting for the model"):
+                answer = llm.ask(llm.get_llm(provider, model_name, api_key), question, context)
+            st.session_state["last_id"] = llm.log_interaction(stage, provider, model_name, question, answer)
+            st.session_state["last_answer"] = answer
+        except Exception as e:  # network, key or model-name errors
+            st.error(f"Request failed: {e}")
+
+    if "last_answer" in st.session_state:
+        st.subheader("Response")
+        st.markdown(st.session_state["last_answer"])
+        st.subheader(f"Your evaluation (interaction {st.session_state['last_id']})")
+        with st.form("evaluation"):
+            ev_text = st.text_area("Evaluation: what is correct, what is wrong or unsupported by the data?")
+            decision = st.radio("Decision", ["accepted", "modified", "rejected"], horizontal=True)
+            just = st.text_area("Justification (what you did with the suggestion and why)")
+            if st.form_submit_button("Save to log"):
+                llm.update_decision(st.session_state["last_id"], ev_text, decision, just)
+                st.success("Saved.")
+    st.subheader("Interaction log")
+    log = llm.read_log()
+    st.dataframe(log)
+    st.download_button("Download log (CSV)", log.to_csv(index=False), "ai_interaction_log.csv")
 
 # ---------------------------------------------------------------- Conclusions
 else:
