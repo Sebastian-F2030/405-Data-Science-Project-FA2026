@@ -1,0 +1,73 @@
+features,model,item,Year,actual,predicted
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2019,7490.17,10644.254153137763
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2019,173103.17,193604.83231759266
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2020,3036.67,2973.037184464922
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2020,107748.04,115794.8343191695
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2021,4123.1,2669.141382488963
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2021,123478.92,103943.50591641881
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2022,5397.82,3215.638132087104
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2022,122350.99,105603.18611104354
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2023,4312.45,3378.542435056671
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2023,129359.75,109321.59708110707
+"A: AVE_t, AVE_t-1, item",Ridge,Processed cheese,2024,10305.83,6635.403132632973
+"A: AVE_t, AVE_t-1, item",Ridge,Whole-milk cheese,2024,205142.8,144292.97826839593
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2019,7490.17,6169.946324000044
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2019,173103.17,59385.5643329228
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2020,3036.67,4515.5112980462145
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2020,107748.04,98103.8462174341
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2021,4123.1,3203.1945079414036
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2021,123478.92,86765.91790656195
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2022,5397.82,3437.715675725876
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2022,122350.99,105782.11702606645
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2023,4312.45,3560.8773882886567
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2023,129359.75,116053.38489372107
+"A: AVE_t, AVE_t-1, item",RandomForest,Processed cheese,2024,10305.83,4160.903774754915
+"A: AVE_t, AVE_t-1, item",RandomForest,Whole-milk cheese,2024,205142.8,142381.1801350525
+"B: AVE_t-1, item",Ridge,Processed cheese,2019,7490.17,2843.2258298113893
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2019,173103.17,120984.46966612549
+"B: AVE_t-1, item",Ridge,Processed cheese,2020,3036.67,2920.5596268792983
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2020,107748.04,122588.89160476015
+"B: AVE_t-1, item",Ridge,Processed cheese,2021,4123.1,3661.747829089982
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2021,123478.92,131614.12457528972
+"B: AVE_t-1, item",Ridge,Processed cheese,2022,5397.82,3784.2682341382947
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2022,122350.99,133040.07760818183
+"B: AVE_t-1, item",Ridge,Processed cheese,2023,4312.45,3950.283970462044
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2023,129359.75,135191.860784297
+"B: AVE_t-1, item",Ridge,Processed cheese,2024,10305.83,4084.100280700532
+"B: AVE_t-1, item",Ridge,Whole-milk cheese,2024,205142.8,136488.57638407504
+"B: AVE_t-1, item",RandomForest,Processed cheese,2019,7490.17,3699.829729304516
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2019,173103.17,59367.16722926467
+"B: AVE_t-1, item",RandomForest,Processed cheese,2020,3036.67,5046.81074710632
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2020,107748.04,119865.69815967075
+"B: AVE_t-1, item",RandomForest,Processed cheese,2021,4123.1,3517.5511601718667
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2021,123478.92,121007.73913936364
+"B: AVE_t-1, item",RandomForest,Processed cheese,2022,5397.82,3436.978809930701
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2022,122350.99,129381.78441123059
+"B: AVE_t-1, item",RandomForest,Processed cheese,2023,4312.45,4262.864884748686
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2023,129359.75,132179.65261632955
+"B: AVE_t-1, item",RandomForest,Processed cheese,2024,10305.83,3571.9917648051046
+"B: AVE_t-1, item",RandomForest,Whole-milk cheese,2024,205142.8,134919.23738635986
+-,Naive (last year),Processed cheese,2019,7490.17,3399.9
+-,Naive (last year),Whole-milk cheese,2019,173103.17,110220.16
+-,Naive (last year),Processed cheese,2020,3036.67,7490.17
+-,Naive (last year),Whole-milk cheese,2020,107748.04,173103.17
+-,Naive (last year),Processed cheese,2021,4123.1,3036.67
+-,Naive (last year),Whole-milk cheese,2021,123478.92,107748.04
+-,Naive (last year),Processed cheese,2022,5397.82,4123.1
+-,Naive (last year),Whole-milk cheese,2022,122350.99,123478.92
+-,Naive (last year),Processed cheese,2023,4312.45,5397.82
+-,Naive (last year),Whole-milk cheese,2023,129359.75,122350.99
+-,Naive (last year),Processed cheese,2024,10305.83,4312.45
+-,Naive (last year),Whole-milk cheese,2024,205142.8,129359.75
+-,Item mean (training years),Processed cheese,2019,7490.17,2855.733050515307
+-,Item mean (training years),Whole-milk cheese,2019,173103.17,122096.95779134813
+-,Item mean (training years),Processed cheese,2020,3036.67,3463.1589198190068
+-,Item mean (training years),Whole-milk cheese,2020,107748.04,130925.69219367582
+-,Item mean (training years),Processed cheese,2021,4123.1,3388.129105229221
+-,Item mean (training years),Whole-milk cheese,2021,123478.92,126742.50759026447
+-,Item mean (training years),Processed cheese,2022,5397.82,3484.500333737068
+-,Item mean (training years),Whole-milk cheese,2022,122350.99,126271.05214279676
+-,Item mean (training years),Processed cheese,2023,4312.45,3680.4442739444667
+-,Item mean (training years),Whole-milk cheese,2023,129359.75,125774.25694989185
+-,Item mean (training years),Processed cheese,2024,10305.83,3745.8237440102785
+-,Item mean (training years),Whole-milk cheese,2024,205142.8,126167.68628655306

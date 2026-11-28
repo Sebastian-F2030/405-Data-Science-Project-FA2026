@@ -15,7 +15,7 @@ is the ad valorem equivalent (AVE) of per-kg duties, which depends on import uni
 ```
 data/raw/        FAOSTAT csv; HTS 0406 lines extracted from the yearly USITC files
 data/processed/  tariff lines with AVE; item-year panel (output of src/data_prep.py)
-src/             data_prep.py, extract_hts.py
+src/             data_prep.py, extract_hts.py, eda.py, stats_tests.py, models.py, plots.py, run_analysis.py
 figures/         saved figures
 report/          final report
 docs/            AI interaction log
@@ -25,6 +25,7 @@ docs/            AI interaction log
 ```
 pip install -r requirements.txt
 python src/data_prep.py
+python src/run_analysis.py       # tables to data/processed/results/, figures to figures/
 streamlit run src/app.py
 ```
 LLM features read the API key from an environment variable (`GOOGLE_API_KEY` or `OPENAI_API_KEY`). Keys are not committed.
