@@ -15,7 +15,7 @@ is the ad valorem equivalent (AVE) of per-kg duties, which depends on import uni
 ```
 data/raw/        FAOSTAT csv; HTS 0406 lines extracted from the yearly USITC files
 data/processed/  tariff lines with AVE; item-year panel (output of src/data_prep.py)
-src/             data_prep.py, extract_hts.py, eda.py, stats_tests.py, models.py, plots.py, llm.py, run_analysis.py
+src/             data_prep.py, extract_hts.py, eda.py, stats_tests.py, models.py, plots.py, sensitivity.py, llm.py, run_analysis.py
 figures/         saved figures
 report/          final report
 docs/            AI interaction log (ai_interaction_log.md, ai_interaction_log.csv)

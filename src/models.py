@@ -16,7 +16,7 @@ TEST_YEARS = range(2019, 2025)
 
 
 def prepare(panel):
-    d = panel.dropna(subset=["ave_l1"]).copy()
+    d = panel.dropna(subset=["ave_l1", "ave", "l_imp_qty_t"]).copy()
     d["is_proc"] = (d["item"] == "Processed cheese").astype(int)
     return d
 
@@ -44,6 +44,7 @@ def evaluate(panel):
             yt, yp, it, yr = [], [], [], []
             for ty in TEST_YEARS:
                 tr, te = d[d.Year < ty], d[d.Year == ty]
+                te = te[te["item"].isin(tr["item"].unique())]  # an item with no training rows cannot be scored
                 mdl = _make(mname).fit(tr[F], tr.l_imp_qty_t)
                 yp += list(np.exp(mdl.predict(te[F])))
                 yt += list(te.imp_qty_t); it += list(te["item"]); yr += list(te.Year)
@@ -54,6 +55,7 @@ def evaluate(panel):
         yt, yp, it, yr = [], [], [], []
         for ty in TEST_YEARS:
             tr, te = d[d.Year < ty], d[d.Year == ty]
+            te = te[te["item"].isin(tr["item"].unique())]
             for _, r in te.iterrows():
                 if bname.startswith("Naive"):
                     p = panel[(panel["item"] == r["item"]) & (panel.Year == ty - 1)].imp_qty_t.iloc[0]

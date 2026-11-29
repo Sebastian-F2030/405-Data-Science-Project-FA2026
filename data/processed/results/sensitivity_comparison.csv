@@ -1,0 +1,12 @@
+statistic,full,removed,kind
+Pooled Pearson r: AVE (same year) vs import quantity,"(np.float64(0.7964231430967552), np.float64(9.235309321481247e-06), 22)","(np.float64(0.7999544058275991), np.float64(3.930811073501051e-05), 19)",r
+Pooled Pearson r: AVE (same year) vs export quantity,"(np.float64(-0.16467618267988193), np.float64(0.46396365319957006), 22)","(np.float64(-0.1784043582976066), np.float64(0.4649337238305019), 19)",r
+Pooled Pearson r: AVE (lag 1) vs import quantity,"(np.float64(-0.4311807541750627), np.float64(0.05768066139807306), 20)","(np.float64(-0.43646845530911926), np.float64(0.10382626348539353), 15)",r
+Pooled Pearson r: AVE (lag 1) vs export quantity,"(np.float64(-0.4713096977899913), np.float64(0.03593041241485464), 20)","(np.float64(-0.5257270178064561), np.float64(0.03019965718569042), 17)",r
+Whole-milk only Pearson r: AVE (same year) vs import quantity,"(np.float64(0.6406358415668416), np.float64(0.033696142499010144), 11)","(np.float64(0.6487789396016685), np.float64(0.08178600960745924), 8)",r
+"OLS coefficient, log imports on AVE (same year)","(np.float64(5.225934198171025), np.float64(3.1909219112011527e-06), 22)","(np.float64(5.194901926731925), np.float64(4.196158092236756e-06), 19)",r
+"OLS coefficient, log imports on AVE (lag 1)","(np.float64(-2.915778844609391), np.float64(0.009657136902924227), 20)","(np.float64(-2.98462017771892), np.float64(0.012134270761910475), 15)",r
+"Before/after test, imports: mean % change (paired t p)","(np.float64(25.301112165995725), np.float64(0.9537801005902748), 8)","(np.float64(26.88913538646214), np.float64(0.9424533456606141), 6)",event
+"MAE (t), Ridge, feature set A","(np.float64(12862.938450944177), nan, 10)","(np.float64(16873.10676438974), nan, 10)",mae
+"MAE (t), RandomForest, feature set A","(np.float64(14192.543366593332), nan, 10)","(np.float64(42175.604122583834), nan, 10)",mae
+"MAE (t), item-mean reference","(np.float64(10464.548490899897), nan, 10)","(np.float64(13404.24337618188), nan, 10)",mae

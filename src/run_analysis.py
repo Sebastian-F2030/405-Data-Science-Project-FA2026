@@ -3,7 +3,7 @@ Usage: python src/run_analysis.py   (run src/data_prep.py first)"""
 import os
 import pandas as pd
 
-import eda, models, plots, stats_tests
+import eda, models, plots, sensitivity, stats_tests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROC = os.path.join(HERE, "..", "data", "processed")
@@ -37,6 +37,13 @@ def main():
     perf.to_csv(os.path.join(RES, "model_performance.csv"), index=False)
     preds.to_csv(os.path.join(RES, "model_predictions.csv"), index=False)
     models.rf_importance(panel).to_csv(os.path.join(RES, "rf_importance.csv"))
+
+    sens = sensitivity.analyse(panel)
+    sens["comparison"].to_csv(os.path.join(RES, "sensitivity_comparison.csv"), index=False)
+    sensitivity.display_table(sens["comparison"]).to_csv(os.path.join(RES, "sensitivity_table.csv"), index=False)
+    sens["Flagged values removed"]["events"].to_csv(os.path.join(RES, "sensitivity_events.csv"), index=False)
+    sens["Flagged values removed"]["perf"].to_csv(os.path.join(RES, "sensitivity_model_performance.csv"), index=False)
+    print(sensitivity.display_table(sens["comparison"]).to_string(index=False))
 
     for name, f in [("fig1_tariffs", plots.fig_tariffs(panel)), ("fig2_trade", plots.fig_trade(panel)),
                     ("fig3_scatter", plots.fig_scatter(panel)), ("fig4_heatmap", plots.fig_heatmap(panel)),

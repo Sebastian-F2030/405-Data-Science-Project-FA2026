@@ -9,7 +9,7 @@ import streamlit as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import data_prep, eda, llm, models, plots, stats_tests  # noqa: E402
+import data_prep, eda, llm, models, plots, sensitivity, stats_tests  # noqa: E402
 
 PROC = os.path.join(HERE, "..", "data", "processed")
 ITEMS = ["Whole-milk cheese", "Processed cheese"]
@@ -32,6 +32,11 @@ def run_models(panel):
     return perf, preds, models.rf_importance(panel)
 
 
+@st.cache_data
+def run_sensitivity(panel):
+    return sensitivity.analyse(panel)
+
+
 def fmt_p(p):
     return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
@@ -45,7 +50,7 @@ def figure(fig, caption, interpretation):
 panel, lines = load()
 perf, preds, importance = run_models(panel)
 page = st.sidebar.radio("Section", ["Overview", "Data and cleaning", "Exploratory analysis",
-                                    "Statistical analysis", "Machine learning", "AI assistant", "Conclusions"])
+                                    "Statistical analysis", "Machine learning", "Sensitivity analysis", "AI assistant", "Conclusions"])
 st.sidebar.markdown("---")
 st.sidebar.caption("Data: USITC annual tariff data (HTS 0406) and FAOSTAT TCL, U.S. cheese, 2014-2024.")
 
@@ -250,6 +255,29 @@ elif page == "Machine learning":
     st.markdown(f"**Interpretation.** The item indicator carries {importance['is_proc'] * 100:.0f}% of importance; AVE_t and AVE_t-1 carry "
                 f"{importance['ave'] * 100:.0f}% and {importance['ave_l1'] * 100:.0f}%. AVE adds little beyond item size.")
 
+# ---------------------------------------------------------------- Sensitivity
+elif page == "Sensitivity analysis":
+    st.title("Sensitivity analysis: flagged FAOSTAT values")
+    sens = run_sensitivity(panel)
+    st.markdown("""
+**Question.** Do the results depend on the three FAOSTAT import quantities that are not official values?
+
+**Method.**
+1. Identify import quantities with a FAOSTAT flag other than A (official).
+2. Set those values to missing. The flagged quantity feeds the unit value and the AVE, so those are set to missing for the same item-years. Rows are blanked, not deleted, so lagged variables stay aligned.
+3. Rerun the correlations, regressions, before/after test and models on both versions of the data.
+4. Compare the results.
+""")
+    st.subheader("Flagged values")
+    st.dataframe(sens["flagged"])
+    st.subheader("Comparison")
+    st.dataframe(sensitivity.display_table(sens["comparison"]), width="stretch")
+    st.caption("Table: each statistic with the full data and with the flagged values removed. n is the number of observations used; for the before/after test it is the number of events; "
+               "for the models it is the number of test rows scored in both versions.")
+    st.markdown("**Interpretation.** " + sensitivity.interpretation(sens["comparison"]))
+    st.subheader("Events after removing flagged values")
+    st.dataframe(sens["Flagged values removed"]["events"].round(1))
+
 # ---------------------------------------------------------------- AI assistant
 elif page == "AI assistant":
     st.title("AI assistant")
@@ -306,7 +334,8 @@ else:
    The first is built into the AVE formula and the second is consistent with mean reversion. Neither identifies a tariff effect.
 4. **Exports.** No relationship with U.S. AVE (not rejected at the 5% level), as expected for U.S. exports.
 5. **Before/after test.** Not significant across 8 events; increases and decreases offset.
-6. **Models.** Ridge has a modestly lower MAE than an item-mean reference on held-out years, with low within-item R-squared. The random forest has a higher MAE than both.
+6. **Flagged FAOSTAT values.** Removing the three flagged whole-milk import quantities does not change the sign of any association or the size of the main coefficients (Sensitivity analysis page).
+7. **Models.** Ridge has a modestly lower MAE than an item-mean reference on held-out years, with low within-item R-squared. The random forest has a higher MAE than both.
 
 **Limitations.**
 - 22 observations (2 items x 11 years); FAOSTAT import quantities for 2015, 2017 and 2018 (whole-milk) are flagged as external or imputed.

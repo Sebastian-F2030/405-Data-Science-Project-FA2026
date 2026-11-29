@@ -1,0 +1,12 @@
+Statistic,Full data,Flagged values removed
+Pooled Pearson r: AVE (same year) vs import quantity,"0.80 (p=<0.001, n=22)","0.80 (p=<0.001, n=19)"
+Pooled Pearson r: AVE (same year) vs export quantity,"-0.16 (p=0.464, n=22)","-0.18 (p=0.465, n=19)"
+Pooled Pearson r: AVE (lag 1) vs import quantity,"-0.43 (p=0.058, n=20)","-0.44 (p=0.104, n=15)"
+Pooled Pearson r: AVE (lag 1) vs export quantity,"-0.47 (p=0.036, n=20)","-0.53 (p=0.030, n=17)"
+Whole-milk only Pearson r: AVE (same year) vs import quantity,"0.64 (p=0.034, n=11)","0.65 (p=0.082, n=8)"
+"OLS coefficient, log imports on AVE (same year)","5.23 (p=<0.001, n=22)","5.19 (p=<0.001, n=19)"
+"OLS coefficient, log imports on AVE (lag 1)","-2.92 (p=0.010, n=20)","-2.98 (p=0.012, n=15)"
+"Before/after test, imports: mean % change (paired t p)","25.3% (p=0.954, 8 events)","26.9% (p=0.942, 6 events)"
+"MAE (t), Ridge, feature set A","12,863 (n=10)","16,873 (n=10)"
+"MAE (t), RandomForest, feature set A","14,193 (n=10)","42,176 (n=10)"
+"MAE (t), item-mean reference","10,465 (n=10)","13,404 (n=10)"
