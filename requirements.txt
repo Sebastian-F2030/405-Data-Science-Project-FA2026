@@ -8,5 +8,3 @@ streamlit>=1.30
 langchain-core>=0.2
 langchain-google-genai>=1.0
 langchain-openai>=0.1
-reportlab>=4.0
-pillow>=10.0
